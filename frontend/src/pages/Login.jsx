@@ -56,11 +56,11 @@ const Login = () => {
         </p>
 
         {/*
-          autoComplete="on" tells the browser this is a sign-in form.
-          Combined with per-field values, the browser offers the correct
-          saved credential for this site and stops cross-filling registration data.
+          autoComplete="off" on the form suppresses browser-level autofill suggestions.
+          Per-field autocomplete values below are set to prevent Chrome Password Manager
+          from auto-populating saved credentials on page load.
         */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" autoComplete="on">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" autoComplete="off">
           <div className="form-group mb-0">
             <label className="form-label">Email Address</label>
             <div className="input-wrapper">
@@ -68,12 +68,12 @@ const Login = () => {
               <input
                 type="email"
                 className="input-field has-icon-left"
-                placeholder="name@example.com"
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoFocus
-                autoComplete="email"
+                autoComplete="off"
               />
             </div>
           </div>
@@ -85,11 +85,11 @@ const Login = () => {
               <input
                 type={showPassword ? "text" : "password"}
                 className="input-field has-icon-left has-icon-right"
-                placeholder="••••••••"
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                autoComplete="current-password"
+                autoComplete="new-password"
               />
               <button
                 type="button"
