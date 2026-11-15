@@ -25,3 +25,13 @@ Thumbs.db
 # Editor files
 .vscode/
 .idea/
+
+# Sensitive diagnostic scripts
+backend/scripts/smtp-diagnose.js
+backend/scripts/smtp-send-test.js
+backend/scripts/inspectDb.js
+
+# Sensitive diagnostic scripts
+backend/scripts/smtp-diagnose.js
+backend/scripts/smtp-send-test.js
+backend/scripts/inspectDb.js

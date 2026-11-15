@@ -55,7 +55,12 @@ const Login = () => {
           Sign in to manage your group expenses and clear dues
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        {/*
+          autoComplete="on" tells the browser this is a sign-in form.
+          Combined with per-field values, the browser offers the correct
+          saved credential for this site and stops cross-filling registration data.
+        */}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" autoComplete="on">
           <div className="form-group mb-0">
             <label className="form-label">Email Address</label>
             <div className="input-wrapper">
@@ -68,6 +73,7 @@ const Login = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoFocus
+                autoComplete="email"
               />
             </div>
           </div>
@@ -83,6 +89,7 @@ const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                autoComplete="current-password"
               />
               <button
                 type="button"

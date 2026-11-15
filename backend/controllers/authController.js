@@ -28,8 +28,18 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: "Please provide a valid email address" });
         }
 
-        if (password.length < 6) {
-            return res.status(400).json({ message: "Password must be at least 6 characters long" });
+        // Password strength validation
+        const passwordErrors = [];
+        if (password.length < 8)             passwordErrors.push("at least 8 characters");
+        if (!/[a-z]/.test(password))         passwordErrors.push("one lowercase letter");
+        if (!/[A-Z]/.test(password))         passwordErrors.push("one uppercase letter");
+        if (!/[0-9]/.test(password))         passwordErrors.push("one number");
+        if (!/[^A-Za-z0-9]/.test(password))  passwordErrors.push("one special character");
+
+        if (passwordErrors.length > 0) {
+            return res.status(400).json({
+                message: `Password must contain: ${passwordErrors.join(", ")}.`
+            });
         }
 
         const cleanEmail = email.trim().toLowerCase();
