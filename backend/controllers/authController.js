@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const User = require("../models/User");
 const PendingRegistration = require("../models/PendingRegistration");
 const bcrypt = require("bcryptjs");
@@ -252,6 +253,14 @@ const resendOtp = async (req, res) => {
 
 const loginUser = async (req, res) => {
     try {
+        // Fast-fail if database is disconnected to prevent Mongoose buffering hangs
+        if (mongoose.connection.readyState !== 1) {
+            console.error("Login attempt rejected: Database not connected (readyState:", mongoose.connection.readyState, ")");
+            return res.status(503).json({
+                message: "Database connection is not ready. Please try again shortly."
+            });
+        }
+
         const { email, password } = req.body;
 
         if (!email || !password) {

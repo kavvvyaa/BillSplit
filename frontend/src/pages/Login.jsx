@@ -60,7 +60,7 @@ const Login = () => {
           Per-field autocomplete values below are set to prevent Chrome Password Manager
           from auto-populating saved credentials on page load.
         */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" autoComplete="off">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" autoComplete="off" noValidate>
           <div className="form-group mb-0">
             <label className="form-label">Email Address</label>
             <div className="input-wrapper">

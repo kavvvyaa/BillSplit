@@ -21,17 +21,27 @@ app.use("/api/groups",groupRoutes);
 app.use("/api/expenses",expenseRoutes);
 app.use("/api/notifications",notificationRoutes);
 
-const PORT =5000;
+const PORT = process.env.PORT || 5000;
 
-connectDB();
-
-// Verify SMTP credentials at startup — logs a warning if misconfigured
-verifySmtp();
-
-app.get("/",(req,res) =>{
+app.get("/", (req, res) => {
     res.send("BillSplit Backend is running");
 });
 
-app.listen(PORT,() =>{
-    console.log(`Server is running on port ${PORT}`);
-});
+const startServer = async () => {
+    try {
+        console.log("Initializing database connection...");
+        await connectDB();
+
+        // Verify SMTP credentials at startup — logs a warning if misconfigured
+        verifySmtp();
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    } catch (err) {
+        console.error("Failed to start server due to database initialization failure:", err.message);
+        process.exit(1);
+    }
+};
+
+startServer();

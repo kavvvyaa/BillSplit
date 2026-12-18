@@ -1,7 +1,7 @@
 const dns = require("dns");
 const mongoose = require("mongoose");
 
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 mongoose.connection.on("disconnected", () => {
     console.warn("MongoDB disconnected. Reconnecting when possible...");
